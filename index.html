@@ -21,10 +21,7 @@
       color: var(--ink);
       padding: 14px;
     }
-    .app {
-      max-width: 680px;
-      margin: 0 auto;
-    }
+    .app { max-width: 680px; margin: 0 auto; }
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -37,20 +34,11 @@
       padding: 12px 14px;
       margin-bottom: 12px;
     }
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
+    .brand { display: flex; align-items: baseline; gap: 8px; }
     .brand .costco { font-weight: 900; color: var(--red); font-size: 1.5rem; letter-spacing: 1px; }
     .brand .bingo { font-weight: 900; color: var(--blue); font-size: 1.15rem; letter-spacing: 2px; }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    select, button, input {
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, button {
       font: inherit;
       padding: 8px 10px;
       border-radius: 9px;
@@ -65,15 +53,8 @@
       color: #fff;
       border-color: var(--blue);
     }
-    button.secondary {
-      background: #fff;
-      color: var(--ink);
-      border-color: #cbd5e1;
-    }
-    button.danger {
-      background: var(--red);
-      border-color: var(--red);
-    }
+    button.danger { background: var(--red); border-color: var(--red); }
+    button:disabled, select:disabled { opacity: 0.55; cursor: not-allowed; }
     .status-bar {
       display: flex;
       flex-wrap: wrap;
@@ -97,22 +78,10 @@
       text-align: center;
       font-size: 0.82rem;
       font-weight: 700;
-      cursor: pointer;
     }
-    .player-pill.active {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 2px rgba(0, 93, 170, 0.15);
-    }
-    .player-pill.winner {
-      border-color: #16a34a;
-      background: #f0fdf4;
-      color: #166534;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
+    .player-pill.active { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(0, 93, 170, 0.15); }
+    .player-pill.winner { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+    .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .tile {
       aspect-ratio: 1 / 1.05;
       background: var(--card);
@@ -128,32 +97,13 @@
       line-height: 1.15;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.08s ease, background 0.15s ease;
-    }
-    .tile.blue { border-color: var(--blue); }
-    .tile:active { transform: scale(0.97); }
-    .tile.marked {
-      background: #fee2e2;
-      color: #7f1d1d;
       position: relative;
     }
-    .tile.blue.marked {
-      background: #dbeafe;
-      color: #1e3a8a;
-    }
-    .tile.marked::after {
-      content: "✓";
-      position: absolute;
-      top: 3px;
-      right: 5px;
-      font-size: 0.85rem;
-      font-weight: 900;
-    }
-    .tile.free {
-      background: #fef2f2;
-      color: var(--red);
-      font-size: clamp(0.75rem, 2.2vw, 1rem);
-    }
+    .tile.blue { border-color: var(--blue); }
+    .tile.marked { background: #fee2e2; color: #7f1d1d; }
+    .tile.blue.marked { background: #dbeafe; color: #1e3a8a; }
+    .tile.marked::after { content: "✓"; position: absolute; top: 3px; right: 5px; font-size: 0.85rem; font-weight: 900; }
+    .tile.free { background: #fef2f2; color: var(--red); font-size: clamp(0.75rem, 2.2vw, 1rem); }
     .banner {
       margin-top: 12px;
       padding: 12px 14px;
@@ -190,7 +140,7 @@
     </div>
 
     <div class="status-bar">
-      <span id="roomInfo">Room: LOCAL-4P (Max 4 unique cards)</span>
+      <span id="roomInfo">Connecting...</span>
       <span id="activeModeLabel">Win condition: Traditional</span>
     </div>
 
@@ -199,11 +149,38 @@
     <div class="banner" id="winBanner"></div>
   </div>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
-  import {
-    getDatabase, ref, set, update, onValue, runTransaction
-  } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-database.js";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import {
+      getDatabase, ref, set, update, onValue, runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-database.js";
+
+    const TILES = [
+      "A sales person for a non-consumable product that looks like they really don't want to be there",
+      "Small children lurking nearby the sample lady taking samples out of the oven",
+      "Someone leaving with 6+ boxes of pizza",
+      "That one annoying receipt checker man that looks for literally every single item on the receipt in your cart and holds up the whole exit line",
+      "An absolutely disgusting sample",
+      "Some kind of play equipment that makes you go \"where was that when i was younger?\"",
+      "They don't have the one (non food court) item you were really looking forward to getting",
+      "the line for gas is mildly absurd",
+      "Some absolutely atrocious parking",
+      "A forklift coming through",
+      "someone you know",
+      "Seasonal items that are at least 2 months out of season",
+      "Furniture dad wishes he bought instead of what we actually have",
+      "3 or more total people you know",
+      "A child hogging whatever interactive display is available (keyboard, arcade game, etc)",
+      "Someone has that one strange item that makes you go \"who on earth is the target audience for this product?!\"”,
+      "An item they literally always have is no where to be found",
+      "There's actually cherries in the produce fridge for once",
+      "Someone that's way too comfortable on the display furniture",
+      "A cart that will likely give its purchaser diabetes",
+      "A large family of foreigners",
+      "A cart with a bad wheel",
+      "\"Who on god's green earth needs this much/many _____\" (ex: mayonnaise, boullion, avocados, batteries, etc)",
+      "Someone that looks completely overdressed for costco"
+    ];
 
 const firebaseConfig = {
   apiKey: "AIzaSyBvHAnkL4NI2XOh0y74W2yoEGf6PHReGjk",
@@ -215,94 +192,186 @@ const firebaseConfig = {
   appId: "1:640152250425:web:0893ce51c22f1cc3a4c5e8"
 };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
 
-  const params = new URLSearchParams(location.search);
-  const roomCode = (params.get("room") || "COSTCO4").toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-  const roomRef = ref(db, `rooms/${roomCode}`);
+    const params = new URLSearchParams(location.search);
+    const roomCode = (params.get("room") || "COSTCO4").toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    const roomRef = ref(db, `rooms/${roomCode}`);
 
-  let mySlot = null;
-  let roomState = null;
+    let mySlot = null;
+    let roomState = null;
 
-  function shuffle(arr) {
-    const copy = arr.slice();
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
-    return copy;
-  }
 
-  function makeUniqueCard(existingGrids) {
-    const taken = new Set(existingGrids.map(g => g.join("|")));
-    while (true) {
-      const s = shuffle(TILES);
-      const grid = [...s.slice(0, 12), "FREE SPACE", ...s.slice(12)];
-      if (!taken.has(grid.join("|"))) {
-        const marked = Array(25).fill(false);
-        marked[12] = true;
-        return { grid, marked };
+    function makeUniqueCard(existingGrids) {
+      const taken = new Set(existingGrids.map(g => (Array.isArray(g) ? g.join("|") : "")));
+      while (true) {
+        const s = shuffle(TILES);
+        const grid = [...s.slice(0, 12), "FREE SPACE", ...s.slice(12)];
+        if (!taken.has(grid.join("|"))) {
+          const marked = Array(25).fill(false);
+          marked[12] = true;
+          return { grid, marked };
+        }
       }
     }
-  }
 
-  async function claimSlot() {
-    const savedSlot = sessionStorage.getItem(`costco_slot_${roomCode}`);
-    if (savedSlot !== null) {
-      mySlot = Number(savedSlot);
-      return;
+    function checkWin(marked, mode) {
+      const arr = Array.isArray(marked) ? marked : [];
+      const isMarked = (r, c) => Boolean(arr[r * 5 + c]);
+      if (mode === "blackout") return Array.from({ length: 25 }, (_, i) => isMarked(Math.floor(i / 5), i % 5)).every(Boolean);
+      if (mode === "corners") return isMarked(0,0) && isMarked(0,4) && isMarked(4,0) && isMarked(4,4);
+      if (mode === "plus") {
+        return [0,1,2,3,4].every(c => isMarked(2,c)) && [0,1,2,3,4].every(r => isMarked(r,2));
+      }
+      for (let i = 0; i < 5; i++) {
+        if ([0,1,2,3,4].every(c => isMarked(i,c))) return true;
+        if ([0,1,2,3,4].every(r => isMarked(r,i))) return true;
+      }
+      return [0,1,2,3,4].every(i => isMarked(i,i)) || [0,1,2,3,4].every(i => isMarked(i,4 - i));
     }
-    for (let slot = 0; slot < 4; slot++) {
-      const slotRef = ref(db, `rooms/${roomCode}/players/${slot}/claimed`);
-      const res = await runTransaction(slotRef, (curr) => (curr ? curr : true));
-      if (res.committed && res.snapshot.val() === true) {
-        const existing = Object.values(roomState?.players || {}).map(p => p.grid).filter(Boolean);
-        const card = makeUniqueCard(existing);
-        await update(ref(db, `rooms/${roomCode}/players/${slot}`), {
-          name: slot === 0 ? "Player 1 (Host)" : `Player ${slot + 1}`,
-          grid: card.grid,
-          marked: card.marked,
-          claimed: true
-        });
-        mySlot = slot;
-        sessionStorage.setItem(`costco_slot_${roomCode}`, String(slot));
+
+    async function claimSlot() {
+      const savedSlot = sessionStorage.getItem(`costco_slot_${roomCode}`);
+      if (savedSlot !== null && roomState?.players?.[savedSlot]?.claimed) {
+        mySlot = Number(savedSlot);
         return;
       }
+      for (let slot = 0; slot < 4; slot++) {
+        const slotRef = ref(db, `rooms/roomCode/players/{slot}/claimed`);
+        const res = await runTransaction(slotRef, (curr) => (curr ? curr : true));
+        if (res.committed && res.snapshot.val() === true) {
+          const existing = Object.values(roomState?.players || {}).map(p => p?.grid).filter(Boolean);
+          const card = makeUniqueCard(existing);
+          await update(ref(db, `rooms/roomCode/players/{slot}`), {
+            name: slot === 0 ? "Player 1 (Host)" : `Player ${slot + 1}`,
+            grid: card.grid,
+            marked: card.marked,
+            claimed: true
+          });
+          mySlot = slot;
+          sessionStorage.setItem(`costco_slot_${roomCode}`, String(slot));
+          return;
+        }
+      }
+      document.getElementById("roomInfo").textContent = `Room ${roomCode} is full (4/4). Use ?room=NEWCODE`;
     }
-    alert("This room already has 4 players. Add ?room=NEWCODE to the URL.");
-  }
 
-  async function startNewRound() {
-    if (mySlot !== 0) return; // Host-only reset
-    const mode = document.getElementById("modeSelect").value;
-    const grids = [];
-    const playersUpdate = {};
-    for (let slot = 0; slot < 4; slot++) {
-      const existingPlayer = roomState?.players?.[slot];
-      const card = makeUniqueCard(grids);
-      grids.push(card.grid);
-      playersUpdate[slot] = {
-        name: existingPlayer?.name || (slot === 0 ? "Player 1 (Host)" : `Player ${slot + 1}`),
-        claimed: Boolean(existingPlayer?.claimed),
-        grid: card.grid,
-        marked: card.marked
-      };
+    async function startNewRound() {
+      if (mySlot !== 0) return;
+      const mode = document.getElementById("modeSelect").value;
+      const grids = [];
+      const playersUpdate = {};
+      for (let slot = 0; slot < 4; slot++) {
+        const existingPlayer = roomState?.players?.[slot];
+        const card = makeUniqueCard(grids);
+        grids.push(card.grid);
+        playersUpdate[slot] = {
+          name: existingPlayer?.name || (slot === 0 ? "Player 1 (Host)" : `Player ${slot + 1}`),
+          claimed: Boolean(existingPlayer?.claimed),
+          grid: card.grid,
+          marked: card.marked
+        };
+      }
+      await set(roomRef, { mode, winner: null, players: playersUpdate });
     }
-    await set(roomRef, { mode, winner: null, players: playersUpdate });
-  }
 
-  onValue(roomRef, async (snap) => {
-    roomState = snap.val() || { mode: "traditional", winner: null, players: {} };
-    if (mySlot === null) await claimSlot();
-    document.getElementById("modeSelect").value = roomState.mode || "traditional";
-    document.getElementById("modeSelect").disabled = mySlot !== 0;
-    document.getElementById("newRoundBtn").disabled = mySlot !== 0;
-    renderLive();
-  });
+    async function toggleSquare(idx) {
+      if (mySlot === null || idx === 12 || roomState?.winner !== null && roomState?.winner !== undefined) return;
+      const player = roomState?.players?.[mySlot];
+      if (!player?.grid) return;
+      const currentMarked = Array.isArray(player.marked) ? player.marked.slice() : Array(25).fill(false);
+      currentMarked[idx] = !currentMarked[idx];
+      currentMarked[12] = true;
 
-  // Wire toggleSquare() to update `rooms/${roomCode}/players/${mySlot}/marked/${idx}`
-  // and if checkWin() is true and roomState.winner == null, update `rooms/${roomCode}/winner` to mySlot.
-</script>
+      await set(ref(db, `rooms/roomCode/players/{mySlot}/marked/${idx}`), currentMarked[idx]);
+
+      const mode = roomState?.mode || "traditional";
+      if (checkWin(currentMarked, mode)) {
+        await runTransaction(ref(db, `rooms/${roomCode}/winner`), (curr) => (curr === null || curr === undefined ? mySlot : curr));
+      }
+    }
+
+    function renderLive() {
+      const players = roomState?.players || {};
+      const mode = roomState?.mode || "traditional";
+      const winner = roomState?.winner;
+
+      document.getElementById("roomInfo").textContent =
+        mySlot !== null
+          ? `Room: ${roomCode} • You are ${players[mySlot]?.name || `Player ${mySlot + 1}`}`
+          : `Room: ${roomCode}`;
+
+      const modeSelect = document.getElementById("modeSelect");
+      modeSelect.value = mode;
+      modeSelect.disabled = mySlot !== 0;
+      document.getElementById("newRoundBtn").disabled = mySlot !== 0;
+      document.getElementById("activeModeLabel").textContent =
+        "Win condition: " + modeSelect.selectedOptions[0].text;
+
+      const strip = document.getElementById("playersStrip");
+      strip.innerHTML = "";
+      for (let slot = 0; slot < 4; slot++) {
+        const p = players[slot];
+        const pill = document.createElement("div");
+        pill.className = "player-pill" +
+          (slot === mySlot ? " active" : "") +
+          (winner === slot ? " winner" : "");
+        const label = p?.claimed ? (p.name || `Player ${slot + 1}`) : `Slot ${slot + 1} (Open)`;
+        pill.textContent = label + (winner === slot ? " 🏆" : "");
+        strip.appendChild(pill);
+      }
+
+      const gridEl = document.getElementById("bingoGrid");
+      gridEl.innerHTML = "";
+      const me = players[mySlot];
+      if (!me?.grid) return;
+
+      me.grid.forEach((text, idx) => {
+        const isFree = idx === 12;
+        const isMarked = isFree || Boolean(me.marked?.[idx]);
+        const tile = document.createElement("div");
+        tile.className = "tile" +
+          (idx % 2 === 1 ? " blue" : "") +
+          (isFree ? " free" : "") +
+          (isMarked ? " marked" : "");
+        tile.innerHTML = isFree ? "FREE<br>SPACE" : text;
+        tile.onclick = () => toggleSquare(idx);
+        gridEl.appendChild(tile);
+      });
+
+      const banner = document.getElementById("winBanner");
+      if (winner !== null && winner !== undefined) {
+        const winnerName = players[winner]?.name || `Player ${Number(winner) + 1}`;
+        banner.textContent = `BINGO! ${winnerName} wins the round!`;
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
+    }
+
+    document.getElementById("modeSelect").onchange = async (e) => {
+      if (mySlot !== 0) return;
+      const newMode = e.target.value;
+      await update(roomRef, { mode: newMode });
+    };
+
+    document.getElementById("newRoundBtn").onclick = startNewRound;
+
+    onValue(roomRef, async (snap) => {
+      roomState = snap.val() || { mode: "traditional", winner: null, players: {} };
+      if (mySlot === null) await claimSlot();
+      renderLive();
+    });
+  </script>
 </body>
 </html>
+
