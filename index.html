@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Costco Bingo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-costco">COSTCO</span>
+        <span class="brand-bingo">BINGO</span>
+      </div>
+
+      <div class="controls">
+        <input
+          id="playerName"
+          type="text"
+          maxlength="18"
+          placeholder="Your name"
+          aria-label="Your name"
+        />
+
+        <select id="modeSelect" aria-label="Win condition">
+          <option value="traditional">Traditional (Row / Col / Diag)</option>
+          <option value="corners">Four Corners</option>
+          <option value="plus">Plus Sign (+)</option>
+          <option value="blackout">Blackout</option>
+        </select>
+
+        <button id="hostBtn" type="button">New Round (Host)</button>
+        <button id="copyLinkBtn" class="secondary" type="button">Copy Invite Link</button>
+      </div>
+    </header>
+
+    <section class="status-bar" aria-live="polite">
+      <span id="statusText">Ready</span>
+      <strong id="roomCodeText">Room: —</strong>
+    </section>
+
+    <section id="winBanner" class="banner" role="status" aria-live="polite">
+      BINGO! You completed the win condition.
+    </section>
+
+    <section id="scoreboard" class="scoreboard" aria-label="4-player scoreboard"></section>
+
+    <section id="board" class="board" aria-label="Costco Bingo board"></section>
+  </main>
+
+  <script>
+    window.firebaseConfig = {
+      apiKey: "AIzaSyBKzKcLSFcSBhacOQE4-s_ZiPMO6uyqVnE",
+      authDomain: "costco-bingo.firebaseapp.com",
+      databaseURL: "https://costco-bingo-default-rtdb.firebaseio.com",
+      projectId: "costco-bingo",
+      storageBucket: "costco-bingo.firebasestorage.app",
+      messagingSenderId: "788447076953",
+      appId: "1:788447076953:web:b73d4209fbd8e960718748"
+    };
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
