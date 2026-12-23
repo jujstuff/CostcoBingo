@@ -171,7 +171,7 @@
       "Furniture dad wishes he bought instead of what we actually have",
       "3 or more total people you know",
       "A child hogging whatever interactive display is available (keyboard, arcade game, etc)",
-      "Someone has that one strange item that makes you go \"who on earth is the target audience for this product?!"\”,
+      "Someone has that one strange item that makes you go \"who on earth is the target audience for this product?!\"",
       "An item they literally always have is no where to be found",
       "There's actually cherries in the produce fridge for once",
       "Someone that's way too comfortable on the display furniture",
@@ -184,10 +184,10 @@
 
 const firebaseConfig = {
   apiKey: "AIzaSyBvHAnkL4NI2XOh0y74W2yoEGf6PHReGjk",
-  authDomain: "coscto-bingo.firebaseapp.com",
-  databaseURL: "https://coscto-bingo-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "coscto-bingo",
-  storageBucket: "coscto-bingo.firebasestorage.app",
+  authDomain: "costco-bingo.firebaseapp.com",
+  databaseURL: "https://costco-bingo-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "costco-bingo",
+  storageBucket: "costco-bingo.firebasestorage.app",
   messagingSenderId: "640152250425",
   appId: "1:640152250425:web:0893ce51c22f1cc3a4c5e8"
 };
@@ -246,12 +246,12 @@ const firebaseConfig = {
         return;
       }
       for (let slot = 0; slot < 4; slot++) {
-        const slotRef = ref(db, `rooms/roomCode/players/{slot}/claimed`);
+        const slotRef = ref(db, `rooms/${roomCode}/players/${slot}/claimed`);
         const res = await runTransaction(slotRef, (curr) => (curr ? curr : true));
         if (res.committed && res.snapshot.val() === true) {
           const existing = Object.values(roomState?.players || {}).map(p => p?.grid).filter(Boolean);
           const card = makeUniqueCard(existing);
-          await update(ref(db, `rooms/roomCode/players/{slot}`), {
+          await update(ref(db, `rooms/${roomCode}/players/${slot}`), {
             name: slot === 0 ? "Player 1 (Host)" : `Player ${slot + 1}`,
             grid: card.grid,
             marked: card.marked,
@@ -292,7 +292,7 @@ const firebaseConfig = {
       currentMarked[idx] = !currentMarked[idx];
       currentMarked[12] = true;
 
-      await set(ref(db, `rooms/roomCode/players/{mySlot}/marked/${idx}`), currentMarked[idx]);
+      await set(ref(db, `rooms/${roomCode}/players/${mySlot}/marked/${idx}`), currentMarked[idx]);
 
       const mode = roomState?.mode || "traditional";
       if (checkWin(currentMarked, mode)) {
