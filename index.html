@@ -171,14 +171,14 @@
       "Furniture dad wishes he bought instead of what we actually have",
       "3 or more total people you know",
       "A child hogging whatever interactive display is available (keyboard, arcade game, etc)",
-      "Someone has that one strange item that makes you go \"who on earth is the target audience for this product?!\"",
+      "Someone has that one strange item that makes you go 'Who on earth is the target audience for this product?!'",
       "An item they literally always have is no where to be found",
       "There's actually cherries in the produce fridge for once",
       "Someone that's way too comfortable on the display furniture",
       "A cart that will likely give its purchaser diabetes",
       "A large family of foreigners",
       "A cart with a bad wheel",
-      "\"Who on god's green earth needs this much/many _____\" (ex: mayonnaise, boullion, avocados, batteries, etc)",
+      "Who on god's green earth needs this much/many _____ (ex: mayonnaise, boullion, avocados, batteries, etc)",
       "Someone that looks completely overdressed for costco"
     ];
 
@@ -197,7 +197,7 @@ const firebaseConfig = {
 
     const params = new URLSearchParams(location.search);
     const roomCode = (params.get("room") || "COSTCO4").toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-    const roomRef = ref(db, `rooms/${roomCode}`);
+    const roomRef = ref(db,`rooms/${roomCode}`);
 
     let mySlot = null;
     let roomState = null;
